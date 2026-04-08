@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products Table</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Products</h2>
+
+<table id="table">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+const url = "https://docs.google.com/spreadsheets/d/1VevmU1w2_2lX1fhE9BP_7vSLfkkTtOUH30Tco3Xj8xY/gviz/tq?tqx=out:json";
+
+fetch(url)
+  .then(res => res.text())
+  .then(text => {
+    const json = JSON.parse(text.substring(47).slice(0, -2));
+
+    const rows = json.table.rows;
+    const tbody = document.querySelector("#table tbody");
+
+    rows.forEach(row => {
+      const tr = document.createElement("tr");
+
+      row.c.forEach(cell => {
+        const td = document.createElement("td");
+        td.textContent = cell ? cell.v : "";
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    });
+  });
+</script>
+
+</body>
+</html>
